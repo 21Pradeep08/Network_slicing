@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5G Slicing AI Dashboard</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="glass-panel">
+            <div class="logo">
+                <i class="fa-solid fa-network-wired"></i>
+                <h1>5G Slicing <span class="glow-text">AI Core</span></h1>
+            </div>
+            <div class="status-indicator">
+                <div class="pulse-dot"></div>
+                <span>API Online</span>
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <main class="dashboard-grid">
+            
+            <!-- Left Panel: Simulator Controls -->
+            <div class="glass-panel widget control-panel">
+                <div class="widget-header">
+                    <h2><i class="fa-solid fa-sliders"></i> State Simulator</h2>
+                    <p>Tweak current network state</p>
+                </div>
+
+                <div class="slider-group eMBB">
+                    <label>eMBB Traffic Load <span class="val-display" id="val-embb">0.50</span></label>
+                    <input type="range" id="load-embb" min="0" max="1" step="0.01" value="0.5">
+                </div>
+                
+                <div class="slider-group URLLC">
+                    <label>URLLC Traffic Load <span class="val-display" id="val-urllc">0.50</span></label>
+                    <input type="range" id="load-urllc" min="0" max="1" step="0.01" value="0.5">
+                </div>
+
+                <div class="slider-group mMTC">
+                    <label>mMTC Traffic Load <span class="val-display" id="val-mmtc">0.50</span></label>
+                    <input type="range" id="load-mmtc" min="0" max="1" step="0.01" value="0.5">
+                </div>
+
+                <div class="agent-selector">
+                    <label>Inference Model</label>
+                    <select id="agent-select">
+                        <option value="dqn">Deep Q-Network (DQN)</option>
+                        <option value="ql">Q-Learning (Tabular)</option>
+                    </select>
+                </div>
+
+                <button class="primary-btn" id="predict-btn">
+                    <i class="fa-solid fa-bolt"></i> Compute Optimal Slice
+                </button>
+            </div>
+
+            <!-- Center Panel: Live Allocation -->
+            <div class="glass-panel widget allocation-panel">
+                <div class="widget-header">
+                    <h2><i class="fa-solid fa-chart-pie"></i> Slicing Blueprint</h2>
+                    <p>Predicted bandwidth distribution</p>
+                </div>
+                <div class="chart-container pie-container">
+                    <canvas id="allocation-chart"></canvas>
+                </div>
+                <div class="prediction-stats">
+                    <div class="stat-box eMBB">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                        <span class="pct" id="pct-embb">40%</span>
+                        <span class="label">eMBB</span>
+                    </div>
+                    <div class="stat-box URLLC">
+                        <i class="fa-solid fa-truck-medical"></i>
+                        <span class="pct" id="pct-urllc">30%</span>
+                        <span class="label">URLLC</span>
+                    </div>
+                    <div class="stat-box mMTC">
+                        <i class="fa-solid fa-robot"></i>
+                        <span class="pct" id="pct-mmtc">30%</span>
+                        <span class="label">mMTC</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Performance Comparison -->
+            <div class="glass-panel widget performance-panel">
+                <div class="widget-header">
+                    <h2><i class="fa-solid fa-chart-simple"></i> Model Evaluation</h2>
+                    <p>SLA Violations against Random Policy</p>
+                </div>
+                <div class="chart-container bar-container">
+                    <canvas id="performance-chart"></canvas>
+                </div>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="m-label">Best Agent</span>
+                        <span class="m-value winner-text" id="best-agent">Loading...</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="m-label">Episodes Trained</span>
+                        <span class="m-value" id="total-episodes">5200</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Panel: Convergence Graph -->
+            <div class="glass-panel widget convergence-panel">
+                <div class="widget-header">
+                    <h2><i class="fa-solid fa-arrow-trend-up"></i> Reward Convergence History</h2>
+                </div>
+                <div class="chart-container line-container">
+                    <canvas id="convergence-chart"></canvas>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/app.js"></script>
+</body>
+</html>

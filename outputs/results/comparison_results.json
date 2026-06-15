@@ -1,0 +1,46 @@
+{
+  "avg_reward": {
+    "Q-Learning": -272.39389672920896,
+    "DQN": -68.94048952973563,
+    "Random": -883.1467501872346
+  },
+  "std_reward": {
+    "Q-Learning": 596.2137824969094,
+    "DQN": 536.9839721313155,
+    "Random": 336.4732978618889
+  },
+  "avg_sla_violations": {
+    "Q-Learning": 396.98,
+    "DQN": 301.6,
+    "Random": 669.98
+  },
+  "sla_violation_rate_pct": {
+    "Q-Learning": 26.465333333333334,
+    "DQN": 20.106666666666666,
+    "Random": 44.665333333333336
+  },
+  "mae": {
+    "Q-Learning": 1.6586328279491107,
+    "DQN": 1.2872575002306599,
+    "Random": 2.7786675829483656
+  },
+  "rmse": {
+    "Q-Learning": 2.091523543270711,
+    "DQN": 1.5893805340819707,
+    "Random": 3.0203467713848706
+  },
+  "avg_throughput": {
+    "Q-Learning": -0.5447877934584179,
+    "DQN": -0.13788097905947125,
+    "Random": -1.7662935003744693
+  },
+  "winners": {
+    "avg_reward": "DQN",
+    "std_reward": "Q-Learning",
+    "avg_sla_violations": "DQN",
+    "sla_violation_rate_pct": "DQN",
+    "mae": "DQN",
+    "rmse": "DQN",
+    "avg_throughput": "DQN"
+  }
+}

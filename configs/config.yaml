@@ -1,0 +1,80 @@
+# ============================================================
+# 5G Network Slicing RL — Master Configuration
+# ============================================================
+
+# ── Dataset ──────────────────────────────────────────────────
+data:
+  csv_path: "deepslice_data.csv"
+  test_split: 0.2
+  random_seed: 42
+
+# ── SLA Targets per Slice Type ───────────────────────────────
+sla:
+  eMBB:
+    max_delay_ms: 100
+    max_packet_loss: 0.01
+    min_bandwidth_pct: 0.40
+    priority_weight: 1.0
+  URLLC:
+    max_delay_ms: 10
+    max_packet_loss: 0.000001
+    min_bandwidth_pct: 0.35
+    priority_weight: 2.0        # Highest priority — ultra-reliable
+  mMTC:
+    max_delay_ms: 300
+    max_packet_loss: 0.01
+    min_bandwidth_pct: 0.15
+    priority_weight: 0.8
+
+# ── Environment ──────────────────────────────────────────────
+environment:
+  total_bandwidth_mhz: 100      # Total available bandwidth (MHz)
+  num_actions: 10
+  episode_length: 500           # Steps per episode
+  state_dim: 15
+
+# ── Reward Function ──────────────────────────────────────────
+# r = alpha * QoS_score - beta * latency_penalty - gamma * SLA_violations
+reward:
+  alpha: 1.0
+  beta: 0.5
+  gamma: 2.0
+
+# ── Q-Learning Hyperparameters ───────────────────────────────
+q_learning:
+  episodes: 500
+  alpha: 0.1                    # Learning rate
+  gamma: 0.99                   # Discount factor
+  epsilon_start: 1.0
+  epsilon_end: 0.01
+  epsilon_decay: 0.995
+  state_bins: 8                 # Number of bins for state discretization
+
+# ── DQN Hyperparameters (Stable-Baselines3) ──────────────────
+dqn:
+  total_timesteps: 100000
+  learning_rate: 0.0003
+  buffer_size: 50000
+  batch_size: 64
+  gamma: 0.99
+  exploration_fraction: 0.3
+  exploration_final_eps: 0.02
+  target_update_interval: 1000
+  policy: "MlpPolicy"
+  net_arch:
+    - 256
+    - 128
+    - 64
+  tensorboard_log: "outputs/logs/dqn_tensorboard"
+
+# ── Output Paths ─────────────────────────────────────────────
+output:
+  models_dir: "outputs/models"
+  plots_dir: "outputs/plots"
+  logs_dir: "outputs/logs"
+  results_dir: "outputs/results"
+
+# ── API Server ───────────────────────────────────────────────
+api:
+  host: "0.0.0.0"
+  port: 8000
